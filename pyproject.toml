@@ -1,0 +1,21 @@
+[project]
+name = "koo-stablepixel-multi-edit"
+description = "Up to ten masked edits on one image in a single run, with SenseNova U1.6. Pixels outside the masks stay unchanged."
+version = "1.0.0"
+license = { file = "LICENSE.txt" }
+requires-python = ">=3.10"
+dependencies = ["opencv-python>=4.8"]
+classifiers = [
+    "Operating System :: OS Independent",
+    "Environment :: GPU :: NVIDIA CUDA",
+]
+
+[project.urls]
+Repository = "https://github.com/kooailab/ComfyUI-KoO-StablePixelMultiEdit"
+Documentation = "https://github.com/kooailab/ComfyUI-KoO-StablePixelMultiEdit/blob/main/docs/USER_GUIDE.md"
+"Bug Tracker" = "https://github.com/kooailab/ComfyUI-KoO-StablePixelMultiEdit/issues"
+
+[tool.comfy]
+PublisherId = "kooailab"
+DisplayName = "KoO StablePixel Multi Edit - SenseNova Edition"
+requires-comfyui = ">=0.48.2"

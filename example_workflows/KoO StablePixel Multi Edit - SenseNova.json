@@ -1,0 +1,671 @@
+{
+ "id": "395f323e-d653-40d1-a82a-4bf89b7b35a6",
+ "revision": 0,
+ "last_node_id": 8,
+ "last_link_id": 5,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    340,
+    360
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "example.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 2,
+   "type": "KoOSPMInfo",
+   "pos": [
+    40,
+    560
+   ],
+   "size": [
+    340,
+    460
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "KoOSPMInfo"
+   },
+   "inputs": [],
+   "outputs": [],
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "koo_spm": ""
+   },
+   "color": "#2A1024",
+   "bgcolor": "#1B1720"
+  },
+  {
+   "id": 3,
+   "type": "KoOSPMMaskEditor",
+   "pos": [
+    460,
+    100
+   ],
+   "size": [
+    760,
+    920
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "KoOSPMMaskEditor"
+   },
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    },
+    {
+     "name": "edits",
+     "type": "STRING",
+     "widget": {
+      "name": "edits"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "edits",
+     "type": "KOO_MULTI_EDITS",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "masks",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "",
+    ""
+   ],
+   "widgets_values_named": {
+    "edits": "",
+    "koo_spm": ""
+   },
+   "color": "#2A1024",
+   "bgcolor": "#1B1720"
+  },
+  {
+   "id": 4,
+   "type": "KoOSPMSenseNova",
+   "pos": [
+    1300,
+    100
+   ],
+   "size": [
+    380,
+    140
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "KoOSPMSenseNova",
+    "models": [
+     {
+      "name": "sensenova_u1.6_8b_mot_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/a1cfc9a585245692f6c258bda2488f4b492729e8/checkpoints/sensenova_u1.6_8b_mot_int8_convrot.safetensors",
+      "hash": "f6e5dc3bfb2023c3d009a8134b8dea8481551afb21b4a03b0e40ce7c651b6f78",
+      "hash_type": "SHA256",
+      "directory": "checkpoints"
+     },
+     {
+      "name": "sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/a1cfc9a585245692f6c258bda2488f4b492729e8/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors",
+      "hash": "e37315e45125c53b3aeccaf99a58343409a0b7b344454a8978d29d993bb9b2c5",
+      "hash_type": "SHA256",
+      "directory": "loras"
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "name": "checkpoint",
+     "type": "COMBO",
+     "widget": {
+      "name": "checkpoint"
+     },
+     "link": null
+    },
+    {
+     "name": "quality",
+     "type": "COMBO",
+     "widget": {
+      "name": "quality"
+     },
+     "link": null
+    },
+    {
+     "name": "turbo_lora",
+     "type": "COMBO",
+     "widget": {
+      "name": "turbo_lora"
+     },
+     "link": null
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "sensenova",
+     "type": "KOO_SENSENOVA",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "widgets_values": [
+    "sensenova_u1.6_8b_mot_int8_convrot.safetensors",
+    "Turbo (8 steps)",
+    "sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors",
+    0,
+    0,
+    ""
+   ],
+   "widgets_values_named": {
+    "checkpoint": "sensenova_u1.6_8b_mot_int8_convrot.safetensors",
+    "quality": "Turbo (8 steps)",
+    "turbo_lora": "sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors",
+    "steps": 0,
+    "cfg": 0,
+    "koo_spm": ""
+   },
+   "color": "#2A1024",
+   "bgcolor": "#1B1720"
+  },
+  {
+   "id": 5,
+   "type": "KoOSPMMultiEdit",
+   "pos": [
+    1300,
+    360
+   ],
+   "size": [
+    380,
+    230
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "KoOSPMMultiEdit"
+   },
+   "inputs": [
+    {
+     "name": "edits",
+     "type": "KOO_MULTI_EDITS",
+     "link": 2
+    },
+    {
+     "name": "sensenova",
+     "type": "KOO_SENSENOVA",
+     "link": 3
+    },
+    {
+     "name": "mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "mode"
+     },
+     "link": null
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "name": "detail",
+     "type": "COMBO",
+     "widget": {
+      "name": "detail"
+     },
+     "link": null
+    },
+    {
+     "name": "align",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "align"
+     },
+     "link": null
+    },
+    {
+     "name": "match_colour",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "match_colour"
+     },
+     "link": null
+    },
+    {
+     "name": "guide_with_mask",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "guide_with_mask"
+     },
+     "link": null
+    },
+    {
+     "name": "overlap",
+     "type": "COMBO",
+     "widget": {
+      "name": "overlap"
+     },
+     "link": null
+    },
+    {
+     "name": "context",
+     "type": "FLOAT",
+     "widget": {
+      "name": "context"
+     },
+     "link": null
+    },
+    {
+     "name": "preserve_prompt",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "preserve_prompt"
+     },
+     "link": null
+    },
+    {
+     "name": "if_an_edit_fails",
+     "type": "COMBO",
+     "widget": {
+      "name": "if_an_edit_fails"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      5
+     ]
+    },
+    {
+     "name": "result",
+     "type": "KOO_MULTI_RESULT",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "widgets_values": [
+    "Independent Multi Edit",
+    42,
+    "fixed",
+    "Auto",
+    true,
+    true,
+    true,
+    "Later edits on top",
+    1.6,
+    true,
+    "Auto",
+    ""
+   ],
+   "widgets_values_named": {
+    "mode": "Independent Multi Edit",
+    "seed": 42,
+    "control_after_generate": "fixed",
+    "detail": "Auto",
+    "align": true,
+    "match_colour": true,
+    "guide_with_mask": true,
+    "overlap": "Later edits on top",
+    "context": 1.6,
+    "preserve_prompt": true,
+    "if_an_edit_fails": "Auto",
+    "koo_spm": ""
+   },
+   "color": "#2A1024",
+   "bgcolor": "#1B1720"
+  },
+  {
+   "id": 6,
+   "type": "KoOSPMPreview",
+   "pos": [
+    1760,
+    100
+   ],
+   "size": [
+    760,
+    600
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "KoOSPMPreview"
+   },
+   "inputs": [
+    {
+     "name": "result",
+     "type": "KOO_MULTI_RESULT",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "difference",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "changed_area",
+     "type": "MASK",
+     "links": null
+    },
+    {
+     "name": "report",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "koo_spm": ""
+   },
+   "color": "#2A1024",
+   "bgcolor": "#1B1720"
+  },
+  {
+   "id": 7,
+   "type": "SaveImage",
+   "pos": [
+    1760,
+    800
+   ],
+   "size": [
+    760,
+    280
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 5
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "KoO_MultiEdit/edit"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "KoO_MultiEdit/edit"
+   }
+  },
+  {
+   "id": 8,
+   "type": "MarkdownNote",
+   "pos": [
+    1300,
+    730
+   ],
+   "size": [
+    380,
+    330
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Nodes and models",
+   "properties": {},
+   "widgets_values": [
+    "## Nodes missing?\n[Download KoO StablePixel Multi Edit](https://github.com/kooailab/ComfyUI-KoO-StablePixelMultiEdit/releases/latest)\n\n## Models\n[sensenova_u1.6_8b_mot_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/a1cfc9a585245692f6c258bda2488f4b492729e8/checkpoints/sensenova_u1.6_8b_mot_int8_convrot.safetensors) (17.6 GB)\n\nFolder: `ComfyUI/models/checkpoints`\n\n[sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/a1cfc9a585245692f6c258bda2488f4b492729e8/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors) (0.8 GB)\n\nFolder: `ComfyUI/models/loras`\n\nAfter copying the files, restart ComfyUI.\n\nRequires ComfyUI 0.48.2 or newer.\n\n*KoO.Ai · Powered by SenseNova*"
+   ],
+   "color": "#2A1024",
+   "bgcolor": "#1B1720"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   3,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   3,
+   0,
+   5,
+   0,
+   "KOO_MULTI_EDITS"
+  ],
+  [
+   3,
+   4,
+   0,
+   5,
+   1,
+   "KOO_SENSENOVA"
+  ],
+  [
+   4,
+   5,
+   1,
+   6,
+   0,
+   "KOO_MULTI_RESULT"
+  ],
+  [
+   5,
+   5,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1 · Load image",
+   "bounding": [
+    20,
+    30,
+    380,
+    450
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "How to use",
+   "bounding": [
+    20,
+    490,
+    380,
+    550
+   ],
+   "color": "#f7ba3f",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "2 · Paint masks and write prompts",
+   "bounding": [
+    440,
+    30,
+    800,
+    1010
+   ],
+   "color": "#a1309b",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "3 · SenseNova model",
+   "bounding": [
+    1280,
+    30,
+    420,
+    230
+   ],
+   "color": "#88AA88",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "4 · StablePixel Multi Edit",
+   "bounding": [
+    1280,
+    290,
+    420,
+    340
+   ],
+   "color": "#b06634",
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "5 · Before / After and Difference",
+   "bounding": [
+    1740,
+    30,
+    800,
+    690
+   ],
+   "color": "#AA8888",
+   "flags": {}
+  },
+  {
+   "id": 7,
+   "title": "6 · Save",
+   "bounding": [
+    1740,
+    730,
+    800,
+    370
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 8,
+   "title": "Nodes and models",
+   "bounding": [
+    1280,
+    660,
+    420,
+    420
+   ],
+   "color": "#f7ba3f",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.64,
+   "offset": [
+    60,
+    60
+   ]
+  }
+ },
+ "version": 0.4
+}

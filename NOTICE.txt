@@ -1,0 +1,13 @@
+KoO StablePixel Multi Edit - SenseNova Edition
+Copyright (C) 2026 KoO.Ai
+
+This program is free software: you can redistribute it and/or modify it under the terms of version 3 of the GNU General
+Public License as published by the Free Software Foundation (GPL-3.0-only). It is distributed WITHOUT ANY WARRANTY,
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. The full text is in LICENSE.txt.
+
+The files in this folder are the complete source code (Python and JavaScript). The workflow in example_workflows and the
+documents are licensed under Creative Commons Attribution 4.0 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/):
+you may share and adapt them if you credit KoO.Ai.
+
+ComfyUI, the SenseNova models and the Python packages are not included. They keep their own licences.
+The names and logos of KoO.Ai, KoO and StablePixel are not licensed.

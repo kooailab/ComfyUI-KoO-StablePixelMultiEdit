@@ -1,0 +1,63 @@
+/* Copyright (c) 2026 KoO.Ai. SPDX-License-Identifier: GPL-3.0-only */
+/* KoO StablePixel Multi Edit - all styles are scoped to .kspm */
+.kspm { --pink: #FF2E93; --bg: #121016; --panel: #1B1720; --el: #251F2C; --hov: #2C2534; --line: #3A3043; --t: #F6F1F6; --t2: #A79BAC; --warn: #FBBF24; --bad: #F87171; --ok: #4ADE80; --stage: #0B0A0E;
+  box-sizing: border-box; font: 12px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--t); }
+.kspm *, .kspm-mount { box-sizing: border-box; }
+.kspm [hidden] { display: none !important; }
+.kspm-mount { width: 100%; height: 100%; min-height: 0; }
+.kspm button, .kspm input, .kspm textarea { font: inherit; color: inherit; margin: 0; }
+.kspm .icon { display: inline-flex; } .kspm .icon svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .kspm .icon .f { fill: currentColor; stroke: none; }
+.kspm .b { height: 28px; min-width: 28px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid transparent; border-radius: 7px; background: transparent; cursor: pointer; flex: none; white-space: nowrap; }
+.kspm .b.wide { border-color: var(--line); background: var(--el); padding: 0 10px; font-weight: 600; }
+.kspm .b:hover:not(:disabled) { background: var(--hov); } .kspm .b:disabled { opacity: .35; cursor: default; }
+.kspm .b.on { background: rgba(255,46,147,.2); border-color: var(--pink); } .kspm .b.dim { color: var(--t2); }
+.kspm .b.left .icon { transform: rotate(90deg); } .kspm .b.right .icon { transform: rotate(-90deg); }
+.kspm :focus-visible { outline: 2px solid var(--pink); outline-offset: 1px; }
+.kspm .ed-sink { position: absolute; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; pointer-events: none; left: 50%; top: 50%; }
+.kspm input[type=range] { accent-color: var(--pink); min-width: 0; height: 16px; cursor: pointer; }
+.kspm input[type=text], .kspm input[type=number], .kspm textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 0 8px; height: 28px; min-width: 0; }
+.kspm input:focus, .kspm textarea:focus { outline: none; border-color: var(--pink); }
+.kspm .sw { appearance: none; width: 32px; height: 18px; border-radius: 9px; background: var(--line); position: relative; cursor: pointer; flex: none; }
+.kspm .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .12s; }
+.kspm .sw:checked { background: var(--pink); } .kspm .sw:checked::after { left: 16px; }
+
+.kspm-ed { width: 100%; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding: 2px; }
+.kspm .ed-bar { display: flex; align-items: center; gap: 2px; min-width: 0; } .kspm .gap { flex: 1; }
+.kspm .size { display: flex; align-items: center; gap: 6px; margin: 0 8px; min-width: 60px; } .kspm .size input { width: 110px; } .kspm .num { width: 48px; color: var(--t2); font-variant-numeric: tabular-nums; }
+.kspm .ed-view { position: relative; min-height: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--stage); }
+.kspm .ed-view canvas { display: block; position: absolute; inset: 0; touch-action: none; outline: none; }
+.kspm .ed-view:focus-within { border-color: var(--pink); }
+.kspm .ed-empty { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; color: var(--t2); text-align: center; padding: 16px; pointer-events: none; }
+.kspm .ed-banner { position: absolute; z-index: 2; left: 8px; right: 8px; top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; background: rgba(27,23,32,.95); border: 1px solid var(--warn); border-radius: 8px; }
+.kspm .ed-side { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.kspm .ed-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.kspm .chip { --k: #fff; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; max-width: 150px; border: 1px solid var(--line); border-radius: 7px; background: var(--el); cursor: pointer; }
+.kspm .chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--k); flex: none; } .kspm .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kspm .chip.on { border-color: var(--k); box-shadow: inset 0 0 0 1px var(--k); } .kspm .chip.todo { border-style: dashed; }
+.kspm .chip.off { opacity: .5; } .kspm .chip.off span { text-decoration: line-through; } .kspm .chip.hid i { background: transparent; box-shadow: inset 0 0 0 2px var(--k); }
+.kspm .ed-row { display: flex; align-items: center; gap: 5px; min-width: 0; } .kspm .ed-row .name { flex: 1; font-weight: 600; border-left: 4px solid var(--c); }
+.kspm .ed-row.two > * { flex: 1; } .kspm .sl { display: flex; align-items: center; gap: 6px; min-width: 0; } .kspm .sl > span { color: var(--t2); } .kspm .sl input[type=range] { flex: 1; } .kspm .sl input[type=number] { width: 54px; padding: 0 4px; }
+.kspm .ed-side textarea { width: 100%; height: 62px; padding: 7px 9px; resize: none; line-height: 1.4; font-size: 13px; }
+.kspm .ed-hint { flex: 1; text-align: right; color: var(--warn); }
+
+.kspm-large { position: fixed; inset: 0; z-index: 10000; background: #121016; padding: 12px; }
+.kspm-large .kspm-ed { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 340px; gap: 10px; font-size: 13px; }
+.kspm-large .ed-bar { grid-column: 1 / -1; } .kspm-large .ed-side { gap: 12px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: auto; }
+.kspm-large .ed-side textarea { height: 150px; font-size: 14px; } .kspm-large .ed-row.two, .kspm-large .ed-row:last-child { flex-wrap: wrap; } .kspm-large .ed-row.two > * { flex: 1 0 100%; }
+.kspm-large .chip { max-width: 100%; width: 100%; } .kspm-large .ed-chips .b { width: 100%; }
+@media (max-width: 760px) { .kspm-large .kspm-ed { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); } .kspm-large .ed-side { max-height: 45vh; } }
+
+.kspm-pv { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 2px; }
+.kspm-pv .ed-bar { gap: 5px; } .kspm .badge { padding: 3px 9px; border-radius: 10px; background: var(--el); color: var(--t2); font-weight: 600; } .kspm .badge.ok { color: var(--ok); background: rgba(74,222,128,.13); } .kspm .badge.bad { color: var(--bad); background: rgba(248,113,113,.15); }
+.kspm .pv-view { flex: 1; min-height: 80px; position: relative; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; background: var(--stage); overflow: hidden; container-type: size; }
+.kspm .pv-view .one { max-width: 100%; max-height: 100%; } .kspm .cmp { position: relative; cursor: ew-resize; touch-action: none; user-select: none; line-height: 0; }
+.kspm .cmp img { max-width: 100cqw; max-height: 100cqh; pointer-events: none; } .kspm .cmp img + img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kspm .cmp .line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.5); } .kspm .cmp .line::after { content: "\21C6"; position: absolute; top: 50%; left: -11px; width: 24px; height: 24px; margin-top: -12px; border-radius: 50%; background: #fff; color: #111; font: 13px/24px system-ui; text-align: center; }
+.kspm .cmp span { position: absolute; top: 8px; padding: 2px 8px; border-radius: 6px; background: rgba(0,0,0,.65); line-height: 1.4; } .kspm .cmp .l { left: 8px; } .kspm .cmp .r { right: 8px; }
+.kspm .pv-list { max-height: 45%; overflow: auto; } .kspm .pv-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto minmax(0, 1.6fr); gap: 0 8px; padding: 2px 4px; border-bottom: 1px solid #2B2432; }
+.kspm .pv-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .kspm .pv-row .s { color: var(--ok); font-weight: 600; } .kspm .pv-row .d { color: var(--t2); text-align: right; } .kspm .pv-row .w { grid-column: 2 / -1; color: var(--warn); white-space: normal; }
+.kspm .pv-row.failed .s, .kspm .pv-row.not-run .s { color: var(--bad); } .kspm .pv-row.failed .d { white-space: normal; } .kspm .pv-row.off .s, .kspm .pv-row.skipped .s { color: var(--warn); } .kspm .pv-sum { color: var(--t2); padding: 4px; }
+
+.kspm-infobox { position: relative; width: 100%; height: 100%; min-height: 200px; }
+.kspm-info { position: absolute; inset: 0; overflow: auto; padding: 2px 8px; font-size: 13px; line-height: 1.5; } .kspm-info h4 { margin: 10px 0 3px; color: var(--pink); font-size: 13px; } .kspm-info ul, .kspm-info ol { margin: 0; padding-left: 18px; } .kspm-info li { margin: 2px 0; } .kspm-info p { margin: 0; color: var(--t2); }
+.kspm-adv { height: 24px; } .kspm .adv { width: 100%; height: 22px; border: 0; border-radius: 6px; background: var(--el); color: var(--t2); cursor: pointer; text-align: left; padding: 0 9px; } .kspm .adv:hover { color: var(--t); }
